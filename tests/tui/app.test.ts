@@ -1,6 +1,5 @@
 /* oxlint-disable vitest/prefer-importing-vitest-globals --
-   This file runs under `bun test`, not Vitest. It is excluded from
-   vitest.config.mts and must import its runner from bun:test. */
+   This suite imports its runner from bun:test. */
 import { afterEach, expect, test } from "bun:test";
 
 import type { TestRendererSetup } from "@opentui/core/testing";

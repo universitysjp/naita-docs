@@ -8,10 +8,12 @@ export default defineConfig({
   ignorePatterns: core.ignorePatterns,
   overrides: [
     {
-      // tests/tui runs under `bun test`, not Vitest. The
-      // prefer-importing-vitest-globals autofix would rewrite the
-      // `bun:test` import into a `vitest` one and break the runner.
-      files: ["tests/tui/**/*.{ts,mts}"],
+      // The native Bun runner supplies the test imports in these suites.
+      files: [
+        "tests/unit/**/*.{ts,mts}",
+        "tests/integration/**/*.{ts,mts}",
+        "tests/tui/**/*.{ts,mts}",
+      ],
       rules: {
         "vitest/prefer-importing-vitest-globals": "off",
       },

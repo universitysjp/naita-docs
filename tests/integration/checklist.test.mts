@@ -1,3 +1,4 @@
+import { afterEach, expect, it } from "bun:test";
 import { execFileSync } from "node:child_process";
 import {
   existsSync,
@@ -7,8 +8,6 @@ import {
   writeFileSync,
 } from "node:fs";
 import path from "node:path";
-
-import { afterEach, expect, it } from "vitest";
 
 import { execute } from "../../src/cli/main.mts";
 import { formatChecklist } from "../../src/diary/checklist.mts";

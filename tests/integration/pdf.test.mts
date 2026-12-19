@@ -1,9 +1,9 @@
+import { afterEach, expect, it } from "bun:test";
 import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import path from "node:path";
 
 import { PDFDocument, PDFName } from "pdf-lib";
-import { afterEach, expect, it } from "vitest";
 
 import { execute } from "../../src/cli/main.mts";
 import {

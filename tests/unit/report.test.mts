@@ -1,3 +1,4 @@
+import { afterEach, expect, it } from "bun:test";
 import {
   mkdirSync,
   mkdtempSync,
@@ -9,7 +10,6 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 
 import { getDocument } from "pdfjs-dist/legacy/build/pdf.mjs";
-import { afterEach, expect, it } from "vitest";
 
 import { fetchImages, imageSize } from "../../src/report/assets.mts";
 import { sanitizeFindings } from "../../src/report/company.mts";

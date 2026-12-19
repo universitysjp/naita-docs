@@ -1,4 +1,4 @@
-import { describe, expect, it } from "vitest";
+import { describe, expect, it } from "bun:test";
 
 import { updateAbsence } from "../../src/diary/attendance.mts";
 import {

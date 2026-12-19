@@ -1,3 +1,4 @@
+import { afterEach, expect, it } from "bun:test";
 import {
   readFileSync,
   writeFileSync,
@@ -6,8 +7,6 @@ import {
   readdirSync,
 } from "node:fs";
 import path from "node:path";
-
-import { afterEach, expect, it } from "vitest";
 
 import { execute } from "../../src/cli/main.mts";
 import { SECTIONS } from "../../src/diary/entries.mts";

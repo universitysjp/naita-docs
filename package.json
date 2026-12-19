@@ -10,15 +10,15 @@
     "start": "bun run src/app.ts",
     "cli": "bun run src/cli.mts",
     "cli:bun": "bun run src/cli.mts",
-    "test": "vitest run",
-    "test:watch": "vitest",
+    "test": "bun test --timeout 30000 tests/unit tests/integration",
+    "test:watch": "bun test --watch --timeout 30000 tests/unit tests/integration",
     "test:e2e": "playwright test",
     "test:tui": "bun test tests/tui",
     "test:all": "bun run format:check && bun run lint && bun run test && bun run test:tui && bun run test:e2e && bun run typecheck",
     "typecheck": "tsc --noEmit",
     "lint": "oxlint src tests",
-    "format": "oxfmt src tests docs README.md AGENTS.md package.json tsconfig.json vitest.config.mts playwright.config.mts",
-    "format:check": "oxfmt --check src tests docs README.md AGENTS.md package.json tsconfig.json vitest.config.mts playwright.config.mts",
+    "format": "oxfmt src tests docs README.md AGENTS.md package.json tsconfig.json playwright.config.mts",
+    "format:check": "oxfmt --check src tests docs README.md AGENTS.md package.json tsconfig.json playwright.config.mts",
     "check": "ultracite check",
     "fix": "ultracite fix",
     "prepare": "husky"
@@ -37,8 +37,7 @@
     "oxlint": "^1.86.0",
     "pdfjs-dist": "6.3.289",
     "typescript": "^7.0.2",
-    "ultracite": "7.12.1",
-    "vitest": "5.0.0"
+    "ultracite": "7.12.1"
   },
   "engines": {
     "bun": ">=1.3.0"

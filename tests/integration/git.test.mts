@@ -1,7 +1,6 @@
+import { afterEach, expect, it } from "bun:test";
 import { mkdirSync } from "node:fs";
 import path from "node:path";
-
-import { afterEach, expect, it } from "vitest";
 
 import { gitHistory } from "../../src/git/history.mts";
 import { fixture, commit, git } from "../helpers/fixtures.mts";

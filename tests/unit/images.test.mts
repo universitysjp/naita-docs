@@ -1,5 +1,6 @@
+import { expect, it } from "bun:test";
+
 import { PDFDocument } from "pdf-lib";
-import { expect, it } from "vitest";
 
 import { embedImage } from "../../src/pdf/images.mts";
 import { JPEG } from "../helpers/fixtures.mts";

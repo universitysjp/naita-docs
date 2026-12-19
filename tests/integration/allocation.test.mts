@@ -1,7 +1,6 @@
+import { afterEach, expect, it } from "bun:test";
 import { existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
-
-import { afterEach, expect, it } from "vitest";
 
 import { execute } from "../../src/cli/main.mts";
 import { readHistory } from "../../src/diary/history.mts";

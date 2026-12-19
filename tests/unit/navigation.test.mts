@@ -1,6 +1,7 @@
+import { expect, it } from "bun:test";
+
 import { PDFDocument } from "pdf-lib";
 import { getDocument } from "pdfjs-dist/legacy/build/pdf.mjs";
-import { expect, it } from "vitest";
 
 import { addNavigation, isLinkablePage } from "../../src/report/navigation.mts";
 

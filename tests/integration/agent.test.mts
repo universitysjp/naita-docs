@@ -1,7 +1,6 @@
+import { afterEach, expect, it } from "bun:test";
 import { readFileSync } from "node:fs";
 import path from "node:path";
-
-import { afterEach, expect, it } from "vitest";
 
 import { agentPrompt } from "../../src/ai/prompt.mts";
 import { runAgent } from "../../src/ai/runner.mts";

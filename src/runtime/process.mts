@@ -42,15 +42,23 @@ export const run = async (
   options: { windowsVerbatimArguments?: boolean } = {}
 ): Promise<ProcessResult> => {
   if (typeof Bun !== "undefined") {
-    const child = Bun.spawn({
-      cmd: command,
-      cwd,
-      stderr: "pipe",
-      stdin: "pipe",
-      stdout: "pipe",
-      windowsHide: true,
-      ...options,
-    });
+    let child: ReturnType<typeof Bun.spawn<"pipe", "pipe", "pipe">>;
+    try {
+      child = Bun.spawn({
+        cmd: command,
+        cwd,
+        stderr: "pipe",
+        stdin: "pipe",
+        stdout: "pipe",
+        windowsHide: true,
+        ...options,
+      });
+    } catch (error) {
+      const message = error instanceof Error ? error.message : String(error);
+      const code =
+        error instanceof Error && "code" in error ? String(error.code) : "";
+      return { stderr: `${code}: ${message}`, stdout: "", success: false };
+    }
     const timer = setTimeout(() => child.kill(), timeoutMs);
     if (input) {
       child.stdin.write(input);

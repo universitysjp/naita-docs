@@ -14,7 +14,7 @@ Screenshots follow the written notes for that week. Git history provides dated e
 
 ## Install and start
 
-Requirements: Bun 1.3+, Git, and Times New Roman. The CLI, TUI, and application code run on Bun with TypeScript; Vitest and Playwright provide the test runners.
+Requirements: Bun 1.5+, Git, and Times New Roman. The CLI, TUI, and application code run on Bun with TypeScript; Bun runs the unit, integration, and TUI tests; Playwright runs browser tests.
 
 ```sh
 bun install
@@ -214,8 +214,8 @@ src/
   pdf/             Font discovery, template placement, wrapping, pagination
   tui/             Terminal shell, menus, forms, and CLI client
 tests/
-  unit/            Vitest: calendar, points, suggestions, arguments
-  integration/     Vitest: Git, persistence, status, supplied PDF
+  unit/            Bun test: calendar, points, suggestions, arguments
+  integration/     Bun test: Git, persistence, status, supplied PDF
   tui/             OpenTUI native renderer and keyboard tests under Bun
   e2e/             Playwright: CLI workflow and PDF.js rendering in Chromium
 ```
@@ -233,7 +233,7 @@ bun run typecheck
 bun run test:all
 ```
 
-Oxfmt formats the project and Oxlint checks it:
+Bun formats and lints the project. Oxlint also checks the JSDoc rules Bun does not yet support:
 
 ```sh
 bun run format
@@ -241,10 +241,10 @@ bun run format:check
 bun run lint
 ```
 
-Bun executes the complete application directly with `bun run cli:bun`. The TypeScript runner supports `.ts` and `.mts`, and subprocess work uses Bun's `Bun.spawn`/`Bun.spawnSync` APIs. Vitest's Node workers use a narrow compatibility fallback for unit imports, while integration and browser subprocesses invoke the Bun CLI. Filesystem operations use Bun-compatible `node:fs` APIs, which Bun documents as supported. The OpenTUI entry point is TypeScript and runs on Bun.
+Bun executes the complete application directly with `bun run cli:bun`. The TypeScript runner supports `.ts` and `.mts`, and subprocess work uses Bun's `Bun.spawn`/`Bun.spawnSync` APIs. Unit and integration tests run directly with Bun, and browser tests invoke the Bun CLI. Filesystem operations use Bun-compatible `node:fs` APIs, which Bun documents as supported. The OpenTUI entry point is TypeScript and runs on Bun.
 
-Vitest is pinned to **5.0.0**. Tests use isolated temporary workspaces and Git repositories outside those workspaces. PDF tests use the actual supplied template, verify the text and its bounds, exercise overflow and image embedding, and check that original/official pages remain unchanged. They need Times New Roman locally or through `NAITA_TIMES_FONT`.
+Tests use isolated temporary workspaces and Git repositories outside those workspaces. PDF tests use the actual supplied template, verify the text and its bounds, exercise overflow and image embedding, and check that original/official pages remain unchanged. They need Times New Roman locally or through `NAITA_TIMES_FONT`.
 
 OpenTUI's native tests run with Bun, using its documented in-memory renderer and real keyboard events. Playwright runs the CLI from profile/evidence through a completed export, then renders the PDF in Chromium through a local PDF.js test viewer. It checks weekly separation, manual edits, image detection, text bounds, and PNG/JPEG rendering. The viewer is test infrastructure, not a new application. Browser artifacts and the sample test PDF are in `output/playwright/`. Sample content and screenshots are explicitly test fixtures, not a real student diary.
 
-Implementation references: [OpenTUI menus](https://opentui.com/docs/components/select/), [keyboard input](https://opentui.com/docs/core-concepts/keyboard/), [native testing](https://opentui.com/docs/core-concepts/testing/), [Vitest 5](https://vitest.dev/blog/vitest-5), and [Playwright test runner](https://playwright.dev/docs/test-cli).
+Implementation references: [OpenTUI menus](https://opentui.com/docs/components/select/), [keyboard input](https://opentui.com/docs/core-concepts/keyboard/), [native testing](https://opentui.com/docs/core-concepts/testing/), [Bun test](https://bun.com/docs/cli/test), and [Playwright test runner](https://playwright.dev/docs/test-cli).

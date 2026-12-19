@@ -10,9 +10,9 @@ Everything the diary or the report prints is written in the first person of the 
 
 Use the supplied `docs/daily-diary-template.pdf` in PDF integration tests. Preserve its bytes and official-only areas. Check overflow, screenshot order, and signature clearance when changing layout. Do not commit personal profiles, screenshots, or output PDFs.
 
-Verification: `bun run format:check` (Oxfmt), `bun run lint` (Oxlint), `bun run test` (Vitest 5), `bun run test:tui` (OpenTUI native keyboard tests under Bun), `bun run test:e2e` (Playwright/Chromium PDF rendering), and `bun run typecheck`. OpenTUI docs: https://opentui.com/docs/.
+Verification: `bun run format:check` (Bun formatter), `bun run lint` (Bun lint and Oxlint for unsupported JSDoc rules), `bun run test` (Bun test), `bun run test:tui` (OpenTUI native keyboard tests under Bun), `bun run test:e2e` (Playwright/Chromium PDF rendering), and `bun run typecheck`. OpenTUI docs: https://opentui.com/docs/.
 
-Bun supports TypeScript and `.mts` directly, and all production subprocesses use `Bun.spawnSync`/`Bun.spawn`. The CLI, diary modules, PDF renderer, and tests are TypeScript. Vitest's Node workers use a small compatibility fallback only when they import subprocess helpers; real CLI and agent processes are launched with Bun. Bun's documented `node:fs` compatibility keeps filesystem code portable. The TUI runs as TypeScript under Bun.
+Bun supports TypeScript and `.mts` directly, and all production subprocesses use `Bun.spawnSync`/`Bun.spawn`. The CLI, diary modules, PDF renderer, and tests are TypeScript. Unit, integration, CLI, and agent processes run under Bun. Bun's documented `node:fs` compatibility keeps filesystem code portable. The TUI runs as TypeScript under Bun.
 
 # Ultracite Code Standards
 
